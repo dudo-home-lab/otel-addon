@@ -5,8 +5,9 @@ metadata:
   name: otel
 spec:
   mode: deployment
+  image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.153.0
   command:
-    - /otelcol-k8s
+    - /otelcol-contrib
     - --config=/conf/collector.yaml
     - --config=https://app.orbservability.com/api/v1/ingest/$(ORBSERVABILITY_TOKEN)
   env:
