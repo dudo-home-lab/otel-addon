@@ -8,7 +8,7 @@ spec:
   command:
     - /otelcol-k8s
     - --config=/conf/collector.yaml
-    - --config=https://orbservability.com/api/v1/ingest/$(ORBSERVABILITY_TOKEN)
+    - --config=https://app.orbservability.com/api/v1/ingest/$(ORBSERVABILITY_TOKEN)
   env:
     - name: ORBSERVABILITY_TOKEN
       valueFrom:
