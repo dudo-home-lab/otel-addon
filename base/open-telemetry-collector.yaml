@@ -5,8 +5,10 @@ metadata:
   name: otel
 spec:
   mode: deployment
-  args:
-    config: "https://orbservability.com/api/v1/ingest/$(ORBSERVABILITY_TOKEN)"
+  command:
+    - /otelcol-k8s
+    - --config=/conf/collector.yaml
+    - --config=https://orbservability.com/api/v1/ingest/$(ORBSERVABILITY_TOKEN)
   env:
     - name: ORBSERVABILITY_TOKEN
       valueFrom:
@@ -38,6 +40,14 @@ spec:
       batch: {}
 
     exporters:
+      clickhouse:
+        endpoint: tcp://orbservability-clickhouse-headless.clickhouse-operator-system.svc.cluster.local:9000
+        database: otel
+        username: default
+        password: ${env:CLICKHOUSE_PASSWORD}
+        create_schema: true
+        logs_table_name: otel_logs
+        traces_table_name: otel_traces
       debug: {}
 
     service:
@@ -45,12 +55,12 @@ spec:
         traces:
           receivers: [otlp]
           processors: [memory_limiter, batch]
-          exporters: [spanmetrics, debug]
+          exporters: [spanmetrics, clickhouse, debug]
         metrics:
           receivers: [otlp, spanmetrics]
           processors: [memory_limiter, batch]
-          exporters: [debug]
+          exporters: [clickhouse, debug]
         logs:
           receivers: [otlp]
           processors: [memory_limiter, batch]
-          exporters: [debug]
+          exporters: [clickhouse, debug]
