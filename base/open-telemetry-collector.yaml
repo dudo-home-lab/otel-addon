@@ -16,6 +16,8 @@ spec:
         secretKeyRef:
           name: orbservability-token
           key: token
+    - name: CLICKHOUSE_ENDPOINT
+      value: tcp://orbservability-clickhouse-headless.clickhouse-operator-system.svc.cluster.local:9000
     - name: CLICKHOUSE_PASSWORD
       valueFrom:
         secretKeyRef:
